@@ -183,7 +183,9 @@ export default async function handler(req, res) {
   const subject = `${SUBJECT_PREFIX} New Inquiry from ${name}`.replace(/[\r\n]+/g, ' ');
   const html = buildHtml({ name, email, phone, consultationLabel, message });
 
-  const apiKey = process.env.RESEND_API_KEY || process.env.Resend_Api_Key;
+  // Vercel variable names are case-sensitive; accept the key however it was capitalized.
+  const keyName = Object.keys(process.env).find((k) => k.toUpperCase() === 'RESEND_API_KEY');
+  const apiKey = keyName ? process.env[keyName] : undefined;
   if (!apiKey) {
     console.error('RESEND_API_KEY is not set');
     return send(500, { success: false, message: FAILURE });

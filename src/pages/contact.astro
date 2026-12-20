@@ -700,7 +700,7 @@ import Layout from "../layouts/Layout.astro";
       };
 
       try {
-        const res = await fetch('/form-handler.php', {
+        const res = await fetch('/api/form-handler', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
